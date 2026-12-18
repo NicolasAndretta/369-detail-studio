@@ -1,93 +1,37 @@
 /* ============================================================
-   STICKY WHATSAPP WIDGET
+   BOTÓN FLOTANTE DE WHATSAPP
+   Sin backdrop-filter ni animación infinita (antes había un pulso
+   que corría para siempre y un desenfoque de lo de atrás).
    ============================================================ */
 
 .whatsapp-sticky-wrap {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 90;
 }
 
 .whatsapp-sticky {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  height: 48px;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0 1.1rem;
   border-radius: var(--radius-full);
-
-  background: rgba(10, 10, 10, 0.85);
-  border: 1px solid rgba(163, 255, 60, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--accent-primary);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-
-  cursor: pointer;
-  outline-offset: 4px;
-  transition:
-    background var(--transition-fast),
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-
-  overflow: hidden;
+  background: var(--accent-primary);
+  color: var(--negro);
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: background-color var(--transition-fast);
   white-space: nowrap;
 }
 
+.whatsapp-sticky:hover {
+  background: var(--accent-secondary);
+}
+
 .whatsapp-sticky:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 4px;
-}
-
-.whatsapp-sticky:hover,
-.whatsapp-sticky:active {
-  background: rgba(15, 15, 15, 0.95);
-  border-color: var(--accent-primary);
-  transform: scale(1.03);
-}
-
-.whatsapp-sticky__icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: var(--accent-primary);
-  transition: color var(--transition-fast);
-}
-
-.whatsapp-sticky:hover .whatsapp-sticky__icon {
-  color: var(--accent-secondary);
-}
-
-.whatsapp-sticky__label {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--accent-primary);
-  overflow: hidden;
-  display: inline-block;
-}
-
-.whatsapp-sticky__pulse {
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--accent-primary);
-  opacity: 0;
-  pointer-events: none;
-  animation: pulse-subtle 3s infinite ease-out;
-}
-
-@keyframes pulse-subtle {
-  0% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.22);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.22);
-    opacity: 0;
-  }
+  outline: 2px solid var(--tiza);
+  outline-offset: 3px;
 }

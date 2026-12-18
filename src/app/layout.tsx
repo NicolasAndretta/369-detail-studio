@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
 import { jsonLd, localBusinessSchema } from "@/lib/schema";
 import { buildCsp } from "@/lib/csp";
+import { MotionProvider } from "@/components/providers/motion-provider";
+import { Medicion } from "@/components/analytics/medicion";
 
 import "./globals.css";
 import "../styles/theme.css";
@@ -11,54 +13,55 @@ import "../styles/hero.css";
 import "../styles/services.css";
 import "../styles/gallery.css";
 import "../styles/nuestro-espacio.css";
+import "../styles/empresas-banda.css";
 import "../styles/contact.css";
 import "../styles/whatsapp-sticky.css";
 import "../styles/footer.css";
 import "../styles/order-status.css";
+import "../styles/paginas.css";
+import "../styles/medicion.css";
 
-const inter = Inter({
+// Archivo: grotesca de Omnibus-Type (Buenos Aires). Una sola familia variable
+// con eje de ancho: extendida y pesada para los títulos (como la gráfica de
+// un taller), normal para leer. Un solo archivo de fuente para todo el sitio.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-primary",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-display",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    // 58 caracteres: entra completo en Google sin que lo corte con "…"
-    default: "369 Detail | Detailing Automotriz en Lugano, CABA",
+    // Menos de 60 caracteres: entra completo en Google sin que lo corte con "…"
+    default: "369 Detail | Detailing en Villa Lugano, CABA",
     template: "%s | 369 Detail",
   },
   description:
-    "Detailing automotriz en Lugano, Buenos Aires. Pulido y corrección de pintura, tratamiento cerámico, lavado de motor y limpieza de interior. Turnos por WhatsApp.",
+    "Taller de detailing en Villa Lugano, CABA. Lavado premium, abrillantado, tratamiento acrílico y cerámico, interior, motor y chasis. Precios y turnos por WhatsApp.",
   applicationName: BUSINESS.name,
   authors: [{ name: BUSINESS.name }],
   creator: BUSINESS.name,
   publisher: BUSINESS.name,
   keywords: [
-    "detailing automotriz",
-    "corrección de pintura",
-    "ceramic coating",
-    "pulido de autos",
-    "lavado técnico",
+    "detailing Villa Lugano",
+    "lavado premium de autos",
+    "abrillantado de autos",
     "tratamiento cerámico",
-    "detailing Lugano",
-    "detailing Mataderos",
-    "detailing Buenos Aires",
+    "tratamiento acrílico",
+    "limpieza de interior",
     "lavado de motor",
+    "lavado de chasis",
+    "pre-venta de autos",
+    "detailing CABA",
     "369 Detail",
   ],
   category: "Automotive",
   openGraph: {
-    title: "369 Detail | Detailing Automotriz en Lugano, CABA",
+    title: "369 Detail | Detailing en Villa Lugano, CABA",
     description:
-      "Pulido y corrección de pintura, tratamientos cerámicos y detailing especializado en Lugano, Buenos Aires.",
+      "Taller de detailing familiar en Villa Lugano. Limpiamos de verdad: adentro de las ruedas, los rincones y el interior. Precios y turnos por WhatsApp.",
     siteName: BUSINESS.name,
     locale: "es_AR",
     type: "website",
@@ -74,9 +77,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "369 Detail | Detailing Automotriz en Lugano, CABA",
+    title: "369 Detail | Detailing en Villa Lugano, CABA",
     description:
-      "Pulido y corrección de pintura, tratamientos cerámicos y detailing especializado en Lugano, Buenos Aires.",
+      "Taller de detailing familiar en Villa Lugano. Limpiamos de verdad: adentro de las ruedas, los rincones y el interior.",
     images: ["/images/branding/og-image.jpg"],
   },
   robots: {
@@ -132,7 +135,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR">
+    <html lang="es-AR" className={archivo.variable}>
       <head>
         {/* El CSP va por <meta> porque el CDN de Hostinger reemplaza el header
             HTTP por uno propio. Tiene que ir lo más arriba posible del <head>:
@@ -167,8 +170,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLd(localBusinessSchema()) }}
         />
       </head>
-      <body className={`${inter.variable} ${outfit.variable}`}>
-        {children}
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+        <Medicion />
       </body>
     </html>
   );

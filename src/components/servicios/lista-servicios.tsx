@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { GalleryWork } from "@/data/gallery-data";
+import { formatearPrecio, type Servicio } from "@/data/servicios";
+import { etiquetaDesde, portadaDe } from "@/lib/servicios-fotos";
+import { Foto } from "@/components/ui/foto";
+import { IconoServicio } from "@/components/ui/icono-servicio";
+
+interface ListaServiciosProps {
+  servicios: Servicio[];
+  works: GalleryWork[];
+  /** Nivel del título de cada fila (h3 en el inicio, h3 dentro de cada grupo). */
+  nivel?: "h3" | "h4";
+}
+
+/**
+ * La lista de precios del taller: cada fila es un link a la página del
+ * servicio, con una foto real de la galería (o el ícono si todavía no hay).
+ */
+export function ListaServicios({ servicios, works, nivel = "h3" }: ListaServiciosProps) {
+  const Titulo = nivel;
+  return (
+    <ul className="lista-servicios">
+      {servicios.map((s) => {
+        const portada = portadaDe(works, s);
+        return (
+          <li key={s.slug}>
+            <Link href={`/servicios/${s.slug}`} className="fila-servicio">
+              <span className={`fila-servicio__media ${portada ? "" : "fila-servicio__media--icono"}`}>
+                {portada ? (
+                  <Foto src={portada.src} alt="" className="fila-servicio__foto" />
+                ) : (
+                  <IconoServicio nombre={s.icono} size={28} />
+                )}
+              </span>
+
+              <span className="fila-servicio__texto">
+                <Titulo className="fila-servicio__nombre">{s.nombre}</Titulo>
+                <span className="fila-servicio__resumen">{s.resumen}</span>
+              </span>
+
+              <span className="fila-servicio__precio">
+                <span className="fila-servicio__precio-etiqueta">{etiquetaDesde(s.precios)}</span>
+                <span className="fila-servicio__precio-monto">{formatearPrecio(s.desde)}</span>
+              </span>
+
+              <ArrowUpRight className="fila-servicio__flecha" size={22} aria-hidden="true" />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

@@ -1,10 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView, type Variants } from "framer-motion";
-
-// SWITCH de publicación → `SHOW_NUESTRO_ESPACIO` en `@/config/features`
-// (debe vivir en un módulo server-safe, no acá que es "use client").
+// SWITCH de publicación → `SHOW_NUESTRO_ESPACIO` en `@/config/features`.
+// Componente quieto (sin animaciones de entrada): se dibuja en el servidor.
 
 const SPACE_IMAGES = [
   {
@@ -21,65 +16,25 @@ const SPACE_IMAGES = [
 
 const toAvif = (src: string) => src.replace(/\.webp$/, ".avif");
 
-const sectionVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
 export function NuestroEspacioSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
-
   return (
-    <section
-      id="espacio"
-      ref={sectionRef}
-      className="espacio section-spacing"
-      aria-label="Nuestro espacio"
-    >
+    <section id="espacio" className="espacio section-spacing" aria-labelledby="espacio-titulo">
       <div className="espacio__bg" aria-hidden="true" />
 
       <div className="container">
-        <motion.div
-          className="section-header"
-          variants={sectionVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
-          <motion.div className="section-eyebrow-wrap" variants={fadeUp}>
-            <span className="section-eyebrow-dot" aria-hidden="true" />
-            <span className="section-eyebrow">El taller</span>
-          </motion.div>
+        <header className="section-header">
+          <h2 id="espacio-titulo" className="section-heading">
+            Nuestro espacio
+          </h2>
+          <p className="section-description">
+            Un taller real, montado con herramientas y productos profesionales. Acá cada vehículo
+            recibe el trabajo que se ve en las fotos.
+          </p>
+        </header>
 
-          <motion.h2 className="section-heading" variants={fadeUp}>
-            Nuestro
-            <br />
-            <span className="section-heading-accent">espacio</span>
-          </motion.h2>
-
-          <motion.p className="section-description" variants={fadeUp}>
-            Un taller real, montado con herramientas y productos profesionales.
-            Acá cada vehículo recibe el trabajo que se ve en los resultados.
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="espacio__grid"
-          variants={sectionVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
+        <div className="espacio__grid">
           {SPACE_IMAGES.map((img) => (
-            <motion.figure key={img.src} className="espacio__item" variants={fadeUp}>
+            <figure key={img.src} className="espacio__item">
               <picture>
                 <source srcSet={toAvif(img.src)} type="image/avif" />
                 <source srcSet={img.src} type="image/webp" />
@@ -92,9 +47,9 @@ export function NuestroEspacioSection() {
                 />
               </picture>
               <figcaption className="espacio__caption">{img.caption}</figcaption>
-            </motion.figure>
+            </figure>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -6,13 +6,13 @@ import { absoluteUrl } from "@/lib/site";
 import { breadcrumbSchema, gallerySchema, jsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Galería de Trabajos — Antes y Después",
+  title: "Galería de trabajos: antes y después",
   description:
-    "Antes y después reales de pulido, corrección de pintura, tratamiento cerámico y lavado de motor. Trabajos hechos en el taller de Lugano, Buenos Aires.",
+    "Antes y después reales de lavado premium, abrillantado, tratamiento cerámico y acrílico, interior y motor. Trabajos del taller de Villa Lugano, CABA.",
   openGraph: {
-    title: "Galería de Trabajos | 369 Detail — Detailing en Lugano",
+    title: "Galería de trabajos | 369 Detail, Villa Lugano",
     description:
-      "Antes y después reales de pulido, tratamiento cerámico y detailing en Lugano, Buenos Aires.",
+      "Antes y después reales de abrillantado, tratamientos cerámicos y acrílicos y detailing en Villa Lugano, CABA.",
     url: absoluteUrl("/galeria"),
     type: "website",
     images: [

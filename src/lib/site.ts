@@ -38,18 +38,11 @@ export const BUSINESS = {
   /** Redes. Si una queda vacía (""), no se muestra en ningún lado ni va al schema. */
   instagram: "https://www.instagram.com/369detail/",
   tiktok: "https://www.tiktok.com/@369detail",
-  /** Barrios y zonas de donde viene la gente (texto visible, sin páginas por barrio). */
-  barrios: [
-    "Villa Lugano",
-    "Mataderos",
-    "Liniers",
-    "Villa Riachuelo",
-    "Parque Avellaneda",
-    "Lanús",
-    "Zona oeste",
-    "Becar",
-  ],
-  /** Lo que se declara a Google como zona de servicio. */
+  /**
+   * Zona de servicio, SOLO para Google (schema areaServed). Vienen clientes
+   * de toda CABA y GBA (Lanús, Becar, zona oeste…), pero en pantalla no se
+   * muestra: alcanza con decir dónde está el taller (decisión de Nico, 18/12).
+   */
   areaServed: ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires"],
   /** Lunes a sábados. */
   opens: "08:30",

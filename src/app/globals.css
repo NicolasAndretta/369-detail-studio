@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* ============================================================
+   BASE — rediseño dic 2026
+   Tipografía: Archivo (una familia). Los títulos van extendidos
+   (wdth 125) y pesados; el texto, ancho normal.
+   ============================================================ */
+
 * {
   margin: 0;
   padding: 0;
@@ -8,55 +14,21 @@
 
 html {
   scroll-behavior: smooth;
+  /* Que el anclaje (#contacto) no quede tapado por el navbar fijo. */
+  scroll-padding-top: calc(var(--navbar-height) + 0.5rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background-primary);
   color: var(--text-primary);
-
   font-family: var(--font-primary);
-
+  font-size: 1rem;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-
-  position: fixed;
-  inset: 0;
-
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-
-  background-size: 80px 80px;
-
-  opacity: 0.25;
-
-  z-index: -2;
-}
-
-body::after {
-  content: "";
-
-  position: fixed;
-  inset: 0;
-
-  pointer-events: none;
-
-  background: radial-gradient(
-    circle at top,
-    rgba(163, 255, 60, 0.06),
-    transparent 35%
-  );
-
-  z-index: -1;
 }
 
 img {
@@ -75,9 +47,11 @@ a {
   text-decoration: none;
 }
 
-::selection {
-  background: rgba(163, 255, 60, 0.2);
-  color: white;
+/* Foco visible y coherente en todo el sitio (teclado). */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -85,144 +59,203 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: var(--negro);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(163, 255, 60, 0.25);
+  background: var(--grafito-claro);
+  border: 2px solid var(--negro);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(163, 255, 60, 0.4);
+  background: var(--linea);
 }
 
 .container {
-  width: min(100% - 2rem, var(--container-width));
+  width: min(100% - 2.5rem, var(--container-width));
   margin-inline: auto;
 }
 
 .section-spacing {
-  padding-block: clamp(4rem, 8vw, 6.5rem);
+  padding-block: clamp(4rem, 9vw, 7rem);
 }
 
-/* =========================================================
-   REUSABLE SECTION SYSTEM
-   ========================================================= */
+/* Salto al contenido (lo primero que encuentra el teclado). */
+.saltar-al-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 300;
+  padding: 0.6rem 1rem;
+  background: var(--accent-primary);
+  color: var(--negro);
+  font-weight: 700;
+  border-radius: var(--radius-boton);
+}
+
+.saltar-al-contenido:focus {
+  top: 1rem;
+}
+
+/* ============================================================
+   TIPOGRAFÍA DE TÍTULOS
+   ============================================================ */
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
 
 .section-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
-  gap: var(--space-md);
-
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-
+  gap: 1rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
   position: relative;
   z-index: 1;
+  max-width: 46rem;
 }
 
+/* Las secciones viejas (galería completa, reels) traían un "eyebrow"
+   en mayúsculas arriba de cada título. Queda como una línea chica y
+   sobria, en minúscula. */
 .section-eyebrow-wrap {
   display: flex;
   align-items: center;
-
-  gap: var(--space-sm);
+  gap: 0.5rem;
 }
 
 .section-eyebrow-dot {
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: var(--accent-primary);
-
-  opacity: 0.5;
-
-  flex-shrink: 0;
+  display: none;
 }
 
 .section-eyebrow {
-  font-family: var(--font-display);
-
-  font-size: 0.7rem;
-  font-weight: 700;
-
-  letter-spacing: 0.35em;
-
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--accent-primary);
-
-  text-transform: uppercase;
 }
 
 .section-heading {
   font-family: var(--font-display);
-
-  font-size: clamp(2.2rem, 5vw, 4rem);
-
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(1.9rem, 5.2vw, 3.4rem);
   font-weight: 800;
-
-  line-height: 1.05;
-
-  letter-spacing: -0.02em;
-
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
-
-  margin: 0;
+  text-wrap: balance;
 }
 
+/* Antes era un degradé sobre una palabra; ahora el título va parejo. */
 .section-heading-accent {
-  display: inline-block;
-
-  background: linear-gradient(135deg, #ffffff 0%, #d8f8a0 55%, #a3ff3c 100%);
-
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  background-clip: text;
+  color: inherit;
 }
 
 .section-description {
-  font-size: clamp(var(--text-sm), 1.8vw, var(--text-base));
-
-  line-height: 1.8;
-
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.65;
   color: var(--text-secondary);
-
-  max-width: 540px;
-  letter-spacing: 0.01em;
+  max-width: 38rem;
+  text-wrap: pretty;
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
+/* ============================================================
+   BOTONES
+   ============================================================ */
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(16px);
-
-  box-shadow: var(--shadow-md);
-
-  border-radius: var(--radius-lg);
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-boton);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
-.premium-border {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.btn svg {
+  flex-shrink: 0;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #a3ff3c 100%);
+.btn--primary {
+  background: var(--accent-primary);
+  color: var(--negro);
+  border: 1px solid var(--accent-primary);
+}
 
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn--primary:hover {
+  background: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid #3a403a;
+}
+
+.btn--ghost:hover {
+  border-color: var(--acero);
+  background: var(--surface-primary);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Link de texto con subrayado (dentro de párrafos). */
+.link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 255, 60, 0.6);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+.link:hover {
+  text-decoration-color: var(--accent-primary);
+}
+
+/* Texto solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0s !important;
-    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }

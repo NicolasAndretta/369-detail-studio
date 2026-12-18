@@ -1,22 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
-
-const INSTAGRAM_URL = "https://instagram.com/369detail";
-const WHATSAPP_URL =
-  "https://wa.me/5491154748668?text=Hola%2C%20quiero%20solicitar%20un%20turno%20en%20369%20Detail.";
+import { SERVICIOS } from "@/data/servicios";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
+import { BUSINESS, COMO_LLEGAR_URL, redesSociales } from "@/lib/site";
 
 export function Footer() {
+  const redes = redesSociales();
+
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="footer__bg" aria-hidden="true" />
-      
+    <footer className="footer">
       <div className="footer__inner container">
-        {/* Branding & Logo */}
         <div className="footer__brand">
-          <Link href="#inicio" className="footer__logo" aria-label="369 Detail inicio">
+          <Link href="/" className="footer__logo" aria-label="369 Detail, inicio">
             <Image
               src="/images/branding/logo-369-detail.jpeg"
-              alt="Logo de 369 Detail"
+              alt=""
               width={36}
               height={36}
               className="footer__logo-img"
@@ -24,73 +22,80 @@ export function Footer() {
             <span className="footer__logo-text">369 Detail</span>
           </Link>
           <p className="footer__tagline">
-            Estética vehicular profesional en Lugano. Cuidado artesanal y corrección de pintura con estándares de alta gama.
+            Taller de detailing familiar en {BUSINESS.locality}, CABA.
           </p>
+          <address className="footer__direccion">
+            <a href={COMO_LLEGAR_URL} target="_blank" rel="noopener noreferrer" className="footer__link">
+              {BUSINESS.street}, {BUSINESS.locality}
+            </a>
+            <span>{BUSINESS.horarioTexto}</span>
+          </address>
         </div>
 
-        {/* Links Column */}
-        <div className="footer__links-group">
-          <h3 className="footer__title">Navegación</h3>
-          <ul className="footer__links">
-            <li>
-              <Link href="#inicio" className="footer__link">Inicio</Link>
-            </li>
-            <li>
-              <Link href="#servicios" className="footer__link">Servicios</Link>
-            </li>
-            <li>
-              <Link href="#resultados" className="footer__link">Resultados</Link>
-            </li>
-            <li>
-              <Link href="#contacto" className="footer__link">Contacto</Link>
-            </li>
+        <nav className="footer__links-group" aria-labelledby="footer-servicios">
+          <h2 id="footer-servicios" className="footer__title">
+            Servicios
+          </h2>
+          <ul className="footer__links footer__links--servicios">
+            {SERVICIOS.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/servicios/${s.slug}`} className="footer__link">
+                  {s.nombre}
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
 
-        {/* Social / Contact Column */}
-        <div className="footer__links-group">
-          <h3 className="footer__title">Contacto</h3>
+        <nav className="footer__links-group" aria-labelledby="footer-taller">
+          <h2 id="footer-taller" className="footer__title">
+            El taller
+          </h2>
           <ul className="footer__links">
             <li>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer__link"
-              >
-                WhatsApp Turnos
-              </a>
+              <Link href="/servicios" className="footer__link">
+                Servicios y precios
+              </Link>
             </li>
             <li>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer__link"
-              >
-                Instagram
-              </a>
+              <Link href="/galeria" className="footer__link">
+                Galería de trabajos
+              </Link>
             </li>
             <li>
-              <span className="footer__info">
-                Dr. Horacio Casco 5140, Lugano
-              </span>
+              <Link href="/empresas" className="footer__link">
+                Empresas
+              </Link>
             </li>
+            <li>
+              <WhatsAppLink ubicacion="footer" className="footer__link">
+                WhatsApp {BUSINESS.phoneDisplay}
+              </WhatsAppLink>
+            </li>
+            {redes.map((r) => (
+              <li key={r.nombre}>
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="footer__link">
+                  {r.nombre}
+                </a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </div>
 
-      {/* Copyright Bar */}
       <div className="footer__bottom container">
         <p className="footer__copyright">
-          &copy; {new Date().getFullYear()} 369 Detail. Todos los derechos reservados.
+          © {new Date().getFullYear()} 369 Detail ·{" "}
+          <Link href="/privacidad" className="footer__link">
+            Privacidad
+          </Link>
         </p>
         <p className="footer__developer">
           Web por{" "}
           <a
             href="https://www.instagram.com/andmar.studio"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="footer__developer-link"
           >
             andmar.studio

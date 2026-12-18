@@ -202,7 +202,7 @@ export function gallerySchema(works: GalleryWork[]) {
     "@id": absoluteUrl("/galeria#galeria"),
     name: `Galería de trabajos — ${BUSINESS.name}`,
     description:
-      "Antes y después reales de corrección de pintura, tratamientos cerámicos y detailing en Lugano, Buenos Aires.",
+      "Antes y después reales de abrillantado, tratamientos cerámicos y acrílicos y detailing en Villa Lugano, CABA.",
     url: absoluteUrl("/galeria"),
     about: { "@id": ID_NEGOCIO },
     // Se recorta para que el JSON no se vaya de tamaño en la página.

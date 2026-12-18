@@ -72,6 +72,8 @@ export async function PATCH(
 
   revalidatePath("/");
   revalidatePath("/galeria");
+  // Las páginas de servicios muestran fotos de la galería.
+  revalidatePath("/servicios", "layout");
   return NextResponse.json({ ok: true });
 }
 
@@ -96,5 +98,7 @@ export async function DELETE(
 
   revalidatePath("/");
   revalidatePath("/galeria");
+  // Las páginas de servicios muestran fotos de la galería.
+  revalidatePath("/servicios", "layout");
   return NextResponse.json({ ok: true });
 }

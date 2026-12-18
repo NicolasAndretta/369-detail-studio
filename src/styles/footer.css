@@ -1,178 +1,120 @@
 /* ============================================================
-   PREMIUM FOOTER
+   FOOTER — rediseño dic 2026
    ============================================================ */
 
 .footer {
-  position: relative;
-  background: var(--background-secondary);
-  border-top: 1px solid var(--border-primary);
-  padding-top: var(--space-2xl);
-  padding-bottom: var(--space-xl);
-  overflow: hidden;
-}
-
-.footer__bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 100%,
-    rgba(163, 255, 60, 0.015) 0%,
-    transparent 60%
-  );
-  z-index: 0;
+  border-top: 1px solid var(--linea);
+  background: var(--negro);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  /* Espacio para que el botón flotante de WhatsApp no tape el pie. */
+  padding-bottom: 5.5rem;
 }
 
 .footer__inner {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2xl);
-  margin-bottom: var(--space-2xl);
+  gap: 2.5rem;
 }
 
 @media (min-width: 768px) {
   .footer__inner {
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--space-3xl);
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 3rem;
   }
 }
 
-/* Brand Section */
 .footer__brand {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  max-width: 380px;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .footer__logo {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  align-self: start;
-}
-
-.footer__logo:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
+  gap: 0.65rem;
 }
 
 .footer__logo-img {
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   object-fit: cover;
-  border: 1px solid var(--border-primary);
 }
 
 .footer__logo-text {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
 }
 
 .footer__tagline {
-  font-size: var(--text-sm);
-  line-height: 1.7;
   color: var(--text-secondary);
-  margin: 0;
+  max-width: 22rem;
 }
 
-/* Link Groups */
-.footer__links-group {
+.footer__direccion {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: 0.25rem;
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
 }
 
 .footer__title {
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
+  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  opacity: 0.9;
+  color: var(--tiza);
 }
 
 .footer__links {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0.15rem;
 }
 
 .footer__link {
-  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   transition: color var(--transition-fast);
-  cursor: pointer;
-  line-height: 1.6;
-}
-
-.footer__link:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 4px;
-  border-radius: 2px;
 }
 
 .footer__link:hover {
   color: var(--accent-primary);
 }
 
-.footer__info {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-/* Bottom Bar */
 .footer__bottom {
-  position: relative;
-  z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  padding-top: var(--space-xl);
-  border-top: 1px solid var(--border-primary);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+  font-size: 0.88rem;
   color: var(--text-muted);
-  font-size: var(--text-xs);
 }
 
-@media (min-width: 600px) {
-  .footer__bottom {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-xl);
-  }
+.footer__copyright .footer__link {
+  min-height: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.footer__copyright,
-.footer__developer {
-  margin: 0;
-}
-
-.footer__developer {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  opacity: 0.7;
-}
-
-/* el nombre del estudio va siempre en minúscula: es parte de su marca */
 .footer__developer-link {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.7rem;
-  color: inherit;
-  transition: color var(--transition-base);
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
 }
 
 .footer__developer-link:hover {
-  color: var(--text-secondary);
+  color: var(--accent-primary);
 }

@@ -116,5 +116,7 @@ export async function POST(req: Request) {
 
   revalidatePath("/");
   revalidatePath("/galeria");
+  // Las páginas de servicios muestran fotos de la galería.
+  revalidatePath("/servicios", "layout");
   return NextResponse.json({ ok: true, id: trabajo.id });
 }

@@ -3,22 +3,32 @@
   /* COLORS */
   /* ============================= */
 
-  --background-primary: #050505;
-  --background-secondary: #0b0b0b;
-  --background-tertiary: #111111;
+  /* Paleta (rediseño dic 2026). Negro + lima de la marca; el grafito
+     tira apenas a verde, como el piso de goma del taller. */
+  --negro: #050505;
+  --grafito: #111311;
+  --grafito-claro: #1a1d1a;
+  --linea: #262a26;
+  --tiza: #eef0ea;
+  --acero: #a9afa6;
+  --lima: #a3ff3c;
 
-  --surface-primary: rgba(255, 255, 255, 0.03);
-  --surface-secondary: rgba(255, 255, 255, 0.05);
+  --background-primary: var(--negro);
+  --background-secondary: var(--grafito);
+  --background-tertiary: var(--grafito-claro);
 
-  --border-primary: rgba(255, 255, 255, 0.08);
-  --border-secondary: rgba(163, 255, 60, 0.18);
+  --surface-primary: rgba(238, 240, 234, 0.03);
+  --surface-secondary: rgba(238, 240, 234, 0.06);
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #b3b3b3;
-  --text-muted: #7a7a7a;
+  --border-primary: var(--linea);
+  --border-secondary: rgba(163, 255, 60, 0.28);
 
-  --accent-primary: #a3ff3c;
-  --accent-secondary: #6dff33;
+  --text-primary: var(--tiza);
+  --text-secondary: var(--acero);
+  --text-muted: #828a80;
+
+  --accent-primary: var(--lima);
+  --accent-secondary: #b8ff6a;
   --accent-dark: #4e7f1d;
 
   --success: #22c55e;
@@ -29,8 +39,9 @@
   /* TYPOGRAPHY */
   /* ============================= */
 
-  --font-primary: "Inter", sans-serif;
-  --font-display: "Outfit", sans-serif;
+  /* Archivo para todo: la diferencia la hace el ancho (wdth) y el peso. */
+  --font-primary: var(--font-archivo), "Arial", sans-serif;
+  --font-display: var(--font-archivo), "Arial", sans-serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -58,11 +69,13 @@
   /* BORDER RADIUS */
   /* ============================= */
 
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
+  /* Radios con jerarquía: botones firmes, fotos un poco más suaves. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-full: 999px;
+  --radius-boton: 0.5rem;
 
   /* ============================= */
   /* SHADOWS */
@@ -96,14 +109,7 @@
   /* ============================= */
 
   --container-width: 1280px;
-  --navbar-height: 88px;
-}
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
+  --navbar-height: 76px;
 }
 
 ::selection {

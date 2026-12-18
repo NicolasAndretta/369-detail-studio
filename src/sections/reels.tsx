@@ -2,25 +2,15 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, m } from "motion/react";
 import { X } from "lucide-react";
 import { type VideoSlot } from "@/data/video-data";
+import { IconoInstagram, IconoTikTok } from "@/components/ui/iconos-marca";
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const InstagramIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-  </svg>
-);
-
-const TikTokIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z" />
-  </svg>
-);
+const InstagramIcon = () => <IconoInstagram size={18} />;
+const TikTokIcon = () => <IconoTikTok size={18} />;
 
 const PlayIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -35,13 +25,8 @@ interface VideoCardProps {
 
 function VideoCard({ video, onClick }: VideoCardProps) {
   return (
-    <motion.div
+    <div
       className="reel-card"
-      variants={{
-        hidden: { opacity: 0, scale: 0.97 },
-        visible: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: EASE_OUT } },
-      }}
-      whileHover={{ y: -4 }}
       onClick={() => onClick(video)}
       tabIndex={0}
       role="button"
@@ -94,7 +79,7 @@ function VideoCard({ video, onClick }: VideoCardProps) {
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -135,7 +120,7 @@ function VideoModal({ video, onClose }: VideoModalProps) {
   };
 
   return (
-    <motion.div
+    <m.div
       className="reel-modal"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -146,7 +131,7 @@ function VideoModal({ video, onClose }: VideoModalProps) {
       aria-modal="true"
       aria-label={`Video: ${video.title}`}
     >
-      <motion.div
+      <m.div
         className="reel-modal__inner"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -208,12 +193,11 @@ function VideoModal({ video, onClose }: VideoModalProps) {
               className="btn btn--ghost"
             >
               Ver en {platform === "instagram" ? "Instagram" : "TikTok"}
-              <span className="btn__arrow" aria-hidden="true">→</span>
             </Link>
           )}
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -247,34 +231,17 @@ export function ReelsSection({ videos }: { videos: VideoSlot[] }) {
     <section className="reels section-spacing" aria-label="Videos del taller">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow-wrap">
-            <span className="section-eyebrow-dot" aria-hidden="true" />
-            <span className="section-eyebrow">En acción</span>
-          </div>
-          <h2 className="section-heading">
-            El proceso,
-            <br />
-            <span className="section-heading-accent">en video</span>
-          </h2>
+          <h2 className="section-heading">El taller, en video</h2>
           <p className="section-description">
-            Mirá cómo trabajamos. Cada reel muestra el proceso real detrás de cada tratamiento.
+            Cómo trabajamos, en reels reales del taller. Tocá uno para verlo acá mismo.
           </p>
         </div>
 
-        <motion.div
-          className="reels__grid"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-          }}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
+        <div className="reels__grid">
           {videos.map((video) => (
             <VideoCard key={video.id} video={video} onClick={openModal} />
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>

@@ -5,6 +5,7 @@ import { ServicesSection } from "@/sections/services";
 import { GallerySection } from "@/sections/gallery";
 import { NuestroEspacioSection } from "@/sections/nuestro-espacio";
 import { SHOW_NUESTRO_ESPACIO, SHOW_ORDER_STATUS } from "@/config/features";
+import { EmpresasBanda } from "@/sections/empresas-banda";
 import { ContactSection } from "@/sections/contact";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppSticky } from "@/components/ui/whatsapp-sticky";
@@ -26,15 +27,19 @@ export default async function HomePage() {
 
   return (
     <>
+      <a href="#contenido" className="saltar-al-contenido">
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
+      <main id="contenido">
         <HeroSection />
         {SHOW_ORDER_STATUS && <OrderStatusSection />}
-        <ServicesSection />
+        <ServicesSection works={works} />
         <GallerySection works={homeWorks} />
         {/* Si no hay ninguno marcado para el inicio, la sección no se dibuja. */}
         <ReelsSection videos={videos} />
         {SHOW_NUESTRO_ESPACIO && <NuestroEspacioSection />}
+        <EmpresasBanda />
         <ContactSection />
       </main>
       <Footer />
