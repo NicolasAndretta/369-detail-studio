@@ -23,35 +23,82 @@ export const BUSINESS = {
   legalName: "369 Detail Studio",
   /** Descripción corta reutilizada en metadata y JSON-LD. */
   description:
-    "Estética vehicular profesional en Lugano, Buenos Aires. Corrección de pintura, tratamientos cerámicos y detailing especializado.",
+    "Taller de detailing familiar en Villa Lugano, CABA. Lavado premium, abrillantado, tratamientos acrílicos y cerámicos, limpieza de interior, motor y chasis.",
   phone: PHONE_E164,
+  /** El teléfono como se lee en pantalla. */
+  phoneDisplay: "11 5474-8668",
   whatsapp: PHONE_E164.replace("+", ""),
   street: "Dr. Horacio Casco 5140",
-  locality: "Lugano",
+  locality: "Villa Lugano",
   region: "Ciudad Autónoma de Buenos Aires",
   postalCode: "C1439",
   country: "AR",
   lat: -34.6677,
   lng: -58.4785,
+  /** Redes. Si una queda vacía (""), no se muestra en ningún lado ni va al schema. */
   instagram: "https://www.instagram.com/369detail/",
   tiktok: "https://www.tiktok.com/@369detail",
-  /** Zonas donde el taller quiere aparecer en las búsquedas. */
-  areas: [
+  /** Barrios y zonas de donde viene la gente (texto visible, sin páginas por barrio). */
+  barrios: [
     "Villa Lugano",
     "Mataderos",
     "Liniers",
     "Villa Riachuelo",
     "Parque Avellaneda",
-    "Ciudad Autónoma de Buenos Aires",
+    "Lanús",
+    "Zona oeste",
+    "Becar",
   ],
-  opens: "09:00",
+  /** Lo que se declara a Google como zona de servicio. */
+  areaServed: ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires"],
+  /** Lunes a sábados. */
+  opens: "08:30",
   closes: "18:00",
+  horarioTexto: "Lunes a sábados, de 8:30 a 18",
 } as const;
 
+/**
+ * Link del Perfil de Empresa de Google para dejar reseña
+ * (en el Perfil: "Pedir reseñas" → copiar el link). Mientras esté vacío,
+ * /resena lleva al inicio.
+ */
+export const GOOGLE_REVIEW_URL = "";
+
+/**
+ * Link del negocio en Google Maps (el del Perfil de Empresa). Va al
+ * `sameAs` del schema. Vacío = no se declara.
+ */
+export const GOOGLE_MAPS_URL = "";
+
+/** "Cómo llegar": búsqueda por dirección, funciona sin el link del Perfil. */
+export const COMO_LLEGAR_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `369 Detail, ${BUSINESS.street}, ${BUSINESS.locality}, CABA`
+)}`;
+
+/** Todas las redes cargadas (las vacías se descartan). */
+export function redesSociales(): { nombre: "Instagram" | "TikTok"; url: string; usuario: string }[] {
+  const redes = [
+    { nombre: "Instagram" as const, url: BUSINESS.instagram as string, usuario: "@369detail" },
+    { nombre: "TikTok" as const, url: BUSINESS.tiktok as string, usuario: "@369detail" },
+  ];
+  return redes.filter((r) => r.url.trim() !== "");
+}
+
+/**
+ * Mensaje de WhatsApp. SIEMPRE arranca con "Hola! Vengo de la web" para que
+ * en el chat se distinga lo que llega desde el sitio.
+ */
+export function mensajeWhatsapp(servicio?: string): string {
+  return servicio
+    ? `Hola! Vengo de la web. Quiero consultar por: ${servicio}.`
+    : "Hola! Vengo de la web. Quiero pedir un turno.";
+}
+
+export const MENSAJE_EMPRESAS =
+  "Hola! Vengo de la web. Soy de una empresa y quiero info para trabajar con ustedes.";
+
 /** Link de WhatsApp con mensaje prellenado. */
-export function whatsappUrl(
-  mensaje = "Hola, quiero solicitar un turno en 369 Detail."
-): string {
+export function whatsappUrl(mensaje = mensajeWhatsapp()): string {
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 

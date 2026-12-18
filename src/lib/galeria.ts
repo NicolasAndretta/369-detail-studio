@@ -4,6 +4,7 @@ import {
   type GalleryWork,
 } from "@/data/gallery-data";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { SERVICIOS_GALERIA } from "@/data/servicios";
 
 // ============================================================
 // Fuente de datos de la galería PÚBLICA.
@@ -12,15 +13,8 @@ import { getSupabaseAdmin } from "@/lib/supabase-admin";
 // se queda sin galería.
 // ============================================================
 
-/** Servicios del taller (fijos) y su categoría de filtro. */
-export const SERVICIOS: { service: string; category: GalleryCategory }[] = [
-  { service: "Lavado detallado", category: "Lavado" },
-  { service: "Abrillantado y realce de pintura", category: "Abrillantado" },
-  { service: "Tratamiento cerámico", category: "Cerámico" },
-  { service: "Tratamiento acrílico", category: "Acrílico" },
-  { service: "Limpieza de interior", category: "Interior" },
-  { service: "Lavado de motor y chasis", category: "Motor y Chasis" },
-];
+/** Servicios del taller (fijos) y su categoría de filtro. Viven en la fuente única. */
+export const SERVICIOS = SERVICIOS_GALERIA;
 
 const CATEGORIAS: GalleryCategory[] = [
   "Lavado",

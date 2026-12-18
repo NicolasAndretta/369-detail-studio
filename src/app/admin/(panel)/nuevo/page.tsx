@@ -8,14 +8,10 @@ import {
   subirConProgreso,
 } from "@/lib/upload-client";
 
-const SERVICIOS = [
-  "Lavado detallado",
-  "Abrillantado y realce de pintura",
-  "Tratamiento cerámico",
-  "Tratamiento acrílico",
-  "Limpieza de interior",
-  "Lavado de motor y chasis",
-];
+import { SERVICIOS_GALERIA } from "@/data/servicios";
+
+// Salen de la fuente única (los mismos valores que guarda la base).
+const SERVICIOS = SERVICIOS_GALERIA.map((s) => s.service);
 
 interface AngleDraft {
   etiqueta: string;

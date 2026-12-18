@@ -1,5 +1,6 @@
-import { BUSINESS, absoluteUrl } from "@/lib/site";
+import { BUSINESS, GOOGLE_MAPS_URL, absoluteUrl } from "@/lib/site";
 import type { GalleryWork } from "@/data/gallery-data";
+import { SERVICIOS, type Servicio } from "@/data/servicios";
 
 // ============================================================
 // JSON-LD (schema.org).
@@ -9,7 +10,7 @@ import type { GalleryWork } from "@/data/gallery-data";
 // derecha, el mapa y el horario en los resultados.
 //
 // Regla que no se rompe: acá NO se inventan datos. Nada de estrellas,
-// cantidad de reseñas ni precios que no existan de verdad — Google
+// cantidad de reseñas ni precios que no sean los publicados — Google
 // penaliza a mano el structured data que miente, y perder la ficha del
 // negocio cuesta meses de recuperar.
 // ============================================================
@@ -30,47 +31,56 @@ export function jsonLd(data: unknown): string {
 
 const ID_NEGOCIO = absoluteUrl("/#negocio");
 
-/** Los 6 servicios del taller, tal cual se ofrecen. */
-const SERVICIOS_SCHEMA = [
-  {
-    nombre: "Lavado detallado",
-    detalle:
-      "Lavado con técnica de dos baldes, descontaminación férrica y química, umbrales, ruedas y pasos de rueda.",
-  },
-  {
-    nombre: "Abrillantado y realce de pintura",
-    detalle:
-      "Realce del brillo natural de la pintura con productos específicos, entre tratamientos más profundos.",
-  },
-  {
-    nombre: "Tratamiento cerámico",
-    detalle:
-      "Recubrimiento cerámico de larga duración, desde 1 año. Protección UV, química y efecto hidrofóbico.",
-  },
-  {
-    nombre: "Tratamiento acrílico",
-    detalle:
-      "Protección acrílica de alta adherencia, duración aproximada de 6 meses, con brillo e hidrofobicidad.",
-  },
-  {
-    nombre: "Limpieza de interior",
-    detalle:
-      "Acondicionamiento profundo de habitáculo: tapizados, paneles, tablero, cristales y butacas.",
-  },
-  {
-    nombre: "Lavado de motor y chasis",
-    detalle:
-      "Limpieza del compartimiento de motor y chasis con desengrasantes específicos.",
-  },
-] as const;
+/** Zona de servicio declarada: CABA y Gran Buenos Aires (sin páginas por barrio). */
+const AREA_SERVIDA = BUSINESS.areaServed.map((zona) => ({
+  "@type": "AdministrativeArea",
+  name: zona,
+}));
 
-/** Ficha del negocio local. Es el schema que más pesa para búsquedas de zona. */
+/** Ofertas de un servicio con sus precios reales (los publicados en la web). */
+function ofertas(servicio: Servicio) {
+  const montos = servicio.precios.map((p) => p.monto);
+  const url = absoluteUrl(`/servicios/${servicio.slug}`);
+  if (montos.length === 1) {
+    return {
+      "@type": "Offer",
+      price: montos[0],
+      priceCurrency: "ARS",
+      url,
+      availability: "https://schema.org/InStock",
+    };
+  }
+  return {
+    "@type": "AggregateOffer",
+    lowPrice: Math.min(...montos),
+    highPrice: Math.max(...montos),
+    priceCurrency: "ARS",
+    offerCount: montos.length,
+    url,
+    availability: "https://schema.org/InStock",
+  };
+}
+
+/** Redes y perfiles del negocio. Los vacíos no se declaran. */
+function perfiles(): string[] {
+  return [BUSINESS.instagram, BUSINESS.tiktok, GOOGLE_MAPS_URL]
+    .map((u) => String(u).trim())
+    .filter(Boolean);
+}
+
+/**
+ * Ficha del negocio local. Es el schema que más pesa para búsquedas de zona.
+ * Nombre, dirección y teléfono tienen que ser IDÉNTICOS a los del Perfil de
+ * Empresa de Google (salen de BUSINESS, en src/lib/site.ts).
+ * Sin aggregateRating ni review: marcar reseñas propias para buscar
+ * estrellas va contra las reglas de Google.
+ */
 export function localBusinessSchema() {
+  const montos = SERVICIOS.flatMap((s) => s.precios.map((p) => p.monto));
   return {
     "@context": "https://schema.org",
-    // Detailing cae en AutoWash; se suma AutoRepair porque la gente busca
-    // el taller por las dos vías.
-    "@type": ["AutoWash", "AutoRepair"],
+    // Un taller de detailing es AutoWash (subtipo de AutomotiveBusiness).
+    "@type": "AutoWash",
     "@id": ID_NEGOCIO,
     name: BUSINESS.name,
     legalName: BUSINESS.legalName,
@@ -79,6 +89,7 @@ export function localBusinessSchema() {
     telephone: BUSINESS.phone,
     image: absoluteUrl("/images/branding/og-image.jpg"),
     logo: absoluteUrl("/images/branding/logo-369-detail.jpeg"),
+    priceRange: `$${Math.min(...montos).toLocaleString("es-AR")} – $${Math.max(...montos).toLocaleString("es-AR")}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.street,
@@ -92,11 +103,7 @@ export function localBusinessSchema() {
       latitude: BUSINESS.lat,
       longitude: BUSINESS.lng,
     },
-    // Los barrios donde el taller quiere aparecer.
-    areaServed: BUSINESS.areas.map((zona) => ({
-      "@type": "Place",
-      name: zona,
-    })),
+    areaServed: AREA_SERVIDA,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -113,27 +120,33 @@ export function localBusinessSchema() {
       },
     ],
     currenciesAccepted: "ARS",
-    // El catálogo va SIN precios a propósito: se cotiza según el estado del
-    // vehículo. Poner precios inventados sería mentirle a Google y al cliente.
+    // Los precios son los publicados en la web (orientativos: el final se
+    // confirma viendo el vehículo). Cada servicio apunta a su página.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Servicios de detailing",
-      itemListElement: SERVICIOS_SCHEMA.map((s) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: s.nombre,
-          description: s.detalle,
-          serviceType: s.nombre,
-          provider: { "@id": ID_NEGOCIO },
-          areaServed: BUSINESS.areas.map((zona) => ({
-            "@type": "Place",
-            name: zona,
-          })),
-        },
+      itemListElement: SERVICIOS.map((s) => ({
+        ...ofertas(s),
+        itemOffered: { "@id": absoluteUrl(`/servicios/${s.slug}#servicio`) },
       })),
     },
-    sameAs: [BUSINESS.instagram, BUSINESS.tiktok],
+    sameAs: perfiles(),
+  };
+}
+
+/** Schema de un servicio, para su página. */
+export function serviceSchema(servicio: Servicio) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": absoluteUrl(`/servicios/${servicio.slug}#servicio`),
+    name: servicio.nombre,
+    serviceType: servicio.nombre,
+    description: servicio.resumen,
+    url: absoluteUrl(`/servicios/${servicio.slug}`),
+    provider: { "@id": ID_NEGOCIO },
+    areaServed: AREA_SERVIDA,
+    offers: ofertas(servicio),
   };
 }
 

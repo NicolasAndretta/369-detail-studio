@@ -23,6 +23,29 @@ const GESTIOO = "https://taller.gestioo.net https://*.gestioo.net";
 const EMBEDS_VIDEO =
   "https://www.instagram.com https://instagram.com https://www.tiktok.com";
 
+// Medición (solo si su ID está configurado; ver src/lib/analytics.ts).
+// Sin ID, el dominio no se habilita: un script ajeno no puede colarse.
+const GA_ACTIVO = (process.env.NEXT_PUBLIC_GA_ID ?? "").trim() !== "";
+const CLARITY_ACTIVO = (process.env.NEXT_PUBLIC_CLARITY_ID ?? "").trim() !== "";
+
+const GA = {
+  script: "https://www.googletagmanager.com",
+  connect:
+    "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  img: "https://*.google-analytics.com https://*.googletagmanager.com",
+};
+const CLARITY = {
+  script: "https://www.clarity.ms https://*.clarity.ms",
+  connect: "https://*.clarity.ms https://c.bing.com",
+  img: "https://*.clarity.ms https://c.bing.com",
+};
+
+function medicion(tipo: "script" | "connect" | "img"): string {
+  return [GA_ACTIVO ? GA[tipo] : "", CLARITY_ACTIVO ? CLARITY[tipo] : ""]
+    .filter(Boolean)
+    .join(" ");
+}
+
 /** Origen del storage de Supabase, de donde bajan las fotos del panel. */
 function supabaseOrigin(): string {
   try {
@@ -48,11 +71,11 @@ function supabaseOrigin(): string {
 export function buildCsp(paraMeta = false): string {
   const directivas = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' ${GESTIOO}`,
+    `script-src 'self' 'unsafe-inline' ${GESTIOO} ${medicion("script")}`.trim(),
     `style-src 'self' 'unsafe-inline' ${GESTIOO}`,
-    `img-src 'self' data: blob: ${supabaseOrigin()} ${GESTIOO}`,
+    `img-src 'self' data: blob: ${supabaseOrigin()} ${GESTIOO} ${medicion("img")}`.trim(),
     `font-src 'self' data: ${GESTIOO}`,
-    `connect-src 'self' ${GESTIOO}`,
+    `connect-src 'self' ${GESTIOO} ${medicion("connect")}`.trim(),
     `frame-src ${GESTIOO} ${EMBEDS_VIDEO}`,
     "media-src 'self'",
     "object-src 'none'",
