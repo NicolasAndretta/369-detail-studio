@@ -1,6 +1,6 @@
-# 369 Detail Studio — Landing Web Profesional
+# 369 Detail Studio — Web profesional de un taller de detailing
 
-Landing page premium para **369 Detail**, estudio de detailing automotor en Buenos Aires.
+Sitio de **369 Detail**, estética vehicular profesional en Villa Lugano, Buenos Aires.
 
 🌐 **[Ver sitio en producción](https://369detail.com.ar)**
 
@@ -8,20 +8,19 @@ Landing page premium para **369 Detail**, estudio de detailing automotor en Buen
 
 ## ¿Qué problema resuelve?
 
-La mayoría de los talleres de detailing en Argentina depende exclusivamente de Instagram, lo que limita su alcance y credibilidad. 369 Detail necesitaba una presencia web profesional que transmitiera confianza, mostrara resultados reales y convirtiera visitantes en consultas por WhatsApp.
+La mayoría de los talleres de detailing en Argentina depende solo de Instagram, lo que limita su alcance y su credibilidad. 369 Detail necesitaba una presencia web profesional que transmitiera confianza, mostrara resultados reales y convirtiera visitas en consultas por WhatsApp.
 
 ---
 
 ## Funcionalidades
 
-- Hero animado con métricas y llamada a la acción
-- Galería before/after interactiva con crossfade al hacer click
-- Galería completa con filtros por categoría (Lavado, Cerámico, Interior, etc.)
-- Sistema de videos con grid de thumbnails y modal de reproducción — soporta embeds de Instagram y TikTok
-- Navbar inteligente con scroll suave desde cualquier ruta
-- Botón de WhatsApp sticky que aparece al scrollear
-- SEO técnico completo — metadata, Open Graph, Twitter Cards, sitemap.xml, robots.txt, Schema.org
-- Fully responsive — mobile, tablet y desktop
+- **Servicios y precios:** una página por servicio (qué incluye, para quién, tabla de precios por vehículo, cuidados, fotos reales y preguntas frecuentes), todo desde una sola fuente de datos.
+- **Galería antes/después** con fotos reales cargadas por el taller desde un panel propio.
+- **Página para empresas:** agencias de usados, flotas y talleres.
+- **WhatsApp medible:** cada botón arranca el mensaje con "Hola! Vengo de la web" y el servicio, y registra el clic (GA4 + Microsoft Clarity, solo con el permiso de la persona, Ley 25.326).
+- **SEO local:** metadata única por página, schema `AutoWash` y `Service`, sitemap completo y links internos.
+- **Rendimiento:** hero sin efectos en vivo (desenfoque horneado en el archivo), imágenes achicadas al tamaño en que se muestran y animaciones solo donde la persona toca algo.
+- Responsive de 360 px a 1920 px, foco visible, salto al contenido y "reducir movimiento" respetado.
 
 ---
 
@@ -31,8 +30,10 @@ La mayoría de los talleres de detailing en Argentina depende exclusivamente de 
 |------|-----------|
 | Framework | Next.js 16 con App Router |
 | Lenguaje | TypeScript |
-| Animaciones | Framer Motion |
-| Estilos | CSS Modular |
+| Animaciones | motion (`motion/react`) |
+| Estilos | CSS propio (BEM) |
+| Tipografía | Archivo (Omnibus-Type) con `next/font` |
+| Datos de la galería | Supabase (con respaldo estático) |
 | Hosting | Hostinger con Node.js 20 |
 | CI/CD | Deploy automático desde GitHub |
 
@@ -40,13 +41,11 @@ La mayoría de los talleres de detailing en Argentina depende exclusivamente de 
 
 ## Arquitectura
 
-El contenido lo carga el taller desde un panel propio en `/admin`: trabajos con
-pares antes/después, qué se muestra y qué va al inicio, y los reels de Instagram
-y TikTok. Las fotos se optimizan solas (rotación EXIF, WebP + AVIF) y viven en
-Supabase Storage.
+- Servicios y precios: `src/data/servicios.ts` (fuente única).
+- Datos del negocio y WhatsApp: `src/lib/site.ts`.
+- El contenido de la galería lo carga el taller desde `/admin`: trabajos con pares antes/después, qué se muestra y qué va al inicio, y los reels de Instagram y TikTok. Las fotos se optimizan solas (rotación EXIF, WebP + AVIF) y viven en Supabase Storage.
 
-**Si la base falla, la web no se cae:** cae a la galería estática de
-`gallery-data.ts` y `video-data.ts`. El sitio público nunca queda sin contenido.
+**Si la base falla, la web no se cae:** cae a la galería estática de `gallery-data.ts` y `video-data.ts`.
 
 Guía del panel: [`docs/PANEL-GALERIA.md`](docs/PANEL-GALERIA.md).
 
@@ -63,9 +62,4 @@ npm run dev
 
 Abrí [http://localhost:3000](http://localhost:3000) en tu navegador.
 
----
-
-## Estado del proyecto
-
-✅ Infraestructura completa y deployada  
-⏳ Pendiente: fotos reales de trabajos, videos del proceso y dominio personalizado
+Variables opcionales en `.env.local` (ver `.env.example`): Supabase para el panel, y `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_CLARITY_ID` para la medición.

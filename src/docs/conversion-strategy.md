@@ -1,5 +1,15 @@
 # 369 Detail — Conversion Strategy
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- **Los precios ahora se muestran** (decisión de Nico, dic 2026): "desde" (precio de auto) en la lista y tabla por vehículo en cada página, siempre con "Precio orientativo: el final se confirma viendo el vehículo" y "Se cobra por trabajo, no por la gama del auto". Lo de "avoid prominently displaying prices" de abajo quedó viejo.
+- **WhatsApp:** todos los botones pasan por `WhatsAppLink` (`src/components/ui/whatsapp-link.tsx`). El mensaje arranca con "Hola! Vengo de la web" + el servicio, para distinguir en el chat lo que llega desde el sitio. Empresas: "Hola! Vengo de la web. Soy de una empresa y quiero info para trabajar con ustedes."
+- **Medición:** cada clic a WhatsApp es el evento `whatsapp_click` (servicio + ubicación) en GA4 y Clarity, solo si la persona aceptó el aviso.
+- **No se promete cuánto tarda un trabajo** (se combinan servicios y se cotiza). Única excepción: la pre-venta se entrega al día siguiente, nunca en el día.
+- Orden del inicio: hero → servicios y precios → trabajos → reels (si hay) → banda de empresas → contacto.
+
+---
+
 ## Conversion Philosophy
 
 The objective of the website is not only to look visually impressive.
@@ -274,7 +284,7 @@ The user should instantly perceive:
 
 # Pricing Visibility Strategy
 
-Initial versions of the website should avoid prominently displaying prices.
+~~Initial versions of the website should avoid prominently displaying prices.~~ (Superado en dic 2026: los precios se muestran. Ver el bloque de arriba.)
 
 The focus should remain on:
 

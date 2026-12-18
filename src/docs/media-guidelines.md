@@ -1,5 +1,12 @@
 # 369 Detail — Media Guidelines
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- Fotos de la galería y miniaturas con `next/image` (`src/components/ui/foto.tsx` y la tarjeta de la galería), achicadas al ancho en que se muestran. Config en `next.config.ts` → `images`. Si el optimizador fallara en Hostinger: `IMAGENES_SIN_OPTIMIZAR=1` en el hPanel y redeploy.
+- Hero: fotos propias en `public/images/hero/` (foto nítida comprimida + fondo desenfocado horneado), generadas con `node scripts/hornear-fondo-hero.mjs` a partir de `public/images/gallery/hero-*.webp`.
+
+---
+
 ## Media Philosophy
 
 Media is one of the most important parts of the 369 Detail experience.

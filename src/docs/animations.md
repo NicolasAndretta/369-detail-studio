@@ -1,5 +1,15 @@
 # 369 Detail — Animation Guidelines
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- **Librería:** `motion` (antes motion), import desde `"motion/react"`, con `LazyMotion` + `m.*` (estricto) y `MotionConfig reducedMotion="user"` en `src/components/providers/motion-provider.tsx`.
+- Se usa **solo** para lo que responde a una acción: el menú del celular, el botón flotante de WhatsApp y el modal de reels.
+- **Un solo momento animado sin acción:** la entrada del texto del hero al cargar (CSS, transform + opacity) y el fundido de las fotos del hero.
+- **Prohibido** (era lo que trababa el sitio): animaciones de entrada por sección con `useInView`, parallax atado al scroll, loops infinitos, `filter: blur()` en vivo, `backdrop-filter` y `will-change` permanentes.
+- El cambio de fotos del hero se pausa fuera de pantalla, con la pestaña oculta, con "reducir movimiento" y con el botón de pausa.
+
+---
+
 ## Animation Philosophy
 
 Animations inside 369 Detail must feel:
@@ -122,9 +132,9 @@ These properties cause layout reflows and reduce performance.
 
 ---
 
-# Framer Motion Standards
+# motion (ex Framer Motion) Standards
 
-Framer Motion should be used carefully.
+motion (ex Framer Motion) should be used carefully.
 
 Use motion primarily for:
 

@@ -1,5 +1,18 @@
 # 369 Detail — Frontend Architecture
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- `src/data/servicios.ts` — servicios, precios, preguntas, comparación acrílico/cerámico. Fuente única (también la usan el panel y la galería).
+- `src/lib/site.ts` — datos del negocio (`BUSINESS`), `GOOGLE_REVIEW_URL`, `GOOGLE_MAPS_URL`, `mensajeWhatsapp()`.
+- `src/lib/analytics.ts` + `src/components/analytics/medicion.tsx` — GA4 y Clarity con consentimiento.
+- `src/components/ui/whatsapp-link.tsx` — único camino a WhatsApp.
+- `src/components/layout/pagina.tsx` — armazón de páginas internas y migas de pan.
+- `src/components/servicios/` — lista de precios, comparación, galería por servicio.
+- Rutas nuevas: `/servicios`, `/servicios/[slug]` (estáticas, revalidan cada hora y al guardar en el panel), `/empresas`, `/privacidad`, `/resena` (route handler).
+- `scripts/hornear-fondo-hero.mjs` — genera el fondo desenfocado y las fotos livianas del hero.
+
+---
+
 ## Architecture Philosophy
 
 The architecture of 369 Detail must prioritize:
@@ -26,7 +39,7 @@ Primary stack:
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Framer Motion
+- motion (ex Framer Motion)
 
 Additional priorities:
 

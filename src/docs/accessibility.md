@@ -1,5 +1,15 @@
 # 369 Detail — Accessibility Standards
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- Salto al contenido en cada página, foco visible global (`:focus-visible` lima), `aria-current` en el menú y las migas.
+- Galería: botón real "Ver antes / Ver después" (`aria-pressed`) y flechas con `aria-label`.
+- Hero: botón para pausar el cambio de fotos (lo que se mueve solo más de 5 s tiene que poder frenarse).
+- Preguntas frecuentes con `<details>` nativo. Tablas de precios con `<th scope>`.
+- Lighthouse accesibilidad: 100 en todas las páginas medidas (18/12/2026).
+
+---
+
 ## Accessibility Philosophy
 
 Accessibility is part of premium design.

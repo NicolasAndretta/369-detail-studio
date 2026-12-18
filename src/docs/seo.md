@@ -1,5 +1,17 @@
 # 369 Detail — SEO Strategy
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- **Páginas indexables:** `/`, `/servicios`, las 10 `/servicios/<slug>`, `/galeria`, `/empresas`, `/privacidad`. Todas salen en `src/app/sitemap.ts`. `/resena` es una redirección (noindex, fuera del sitemap).
+- **Metadata única por página** (title + description + canonical + OG). Los textos de cada servicio salen de `metaDescripcion` en `src/data/servicios.ts`.
+- **Schema (src/lib/schema.ts):** `AutoWash` con nombre, dirección, teléfono, horario lunes a sábados 08:30–18:00, coordenadas, `areaServed` CABA y Gran Buenos Aires, `priceRange` y `sameAs` (Instagram, TikTok y `GOOGLE_MAPS_URL` cuando se cargue). `Service` con `AggregateOffer` en ARS en cada página de servicio. `BreadcrumbList` en las internas.
+- **NAP:** nombre, dirección y teléfono salen de `BUSINESS` (`src/lib/site.ts`) y tienen que ser idénticos a los del Perfil de Empresa de Google.
+- **Zona:** CABA y GBA van **solo** al schema. No hay páginas por barrio ni sección visible de barrios (decisión de Nico, 18/12/2026).
+- **Nunca** marcar reseñas propias con schema (`aggregateRating`/`review`).
+- Links internos: lista del inicio → servicios, "Se suele sumar con" entre servicios, footer con los 10 servicios, galería → servicio de cada trabajo.
+
+---
+
 ## SEO Philosophy
 
 The SEO strategy for 369 Detail must prioritize:

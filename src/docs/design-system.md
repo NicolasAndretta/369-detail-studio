@@ -1,5 +1,16 @@
 # 369 Detail — Design System
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- **Colores (src/styles/theme.css):** negro `#050505`, grafito `#111311` (tira apenas a verde, como el piso del taller), grafito claro `#1a1d1a`, línea `#262a26`, tiza `#eef0ea` (texto), acero `#a9afa6` (texto secundario) y **lima `#a3ff3c`**, solo para acción, precio y estado. El "Chicago Green #0D3B2A" de abajo nunca se usó.
+- **Tipografía:** Archivo (Omnibus-Type, Buenos Aires), una sola familia variable cargada con `next/font` en `src/app/layout.tsx`. Títulos con la clase `.display` o `.section-heading`: ancho 125 (`font-stretch` + `font-variation-settings: "wdth" 125`), peso 800. Texto: ancho normal, 400. Precios con `font-variant-numeric: tabular-nums`.
+- **Sin** etiquetas en mayúsculas arriba de cada título, sin degradé en una palabra, sin "→" pegado a los botones, sin glass/backdrop-filter.
+- **Botones** (`src/app/globals.css`): `.btn .btn--primary` (lima) y `.btn--ghost`, radio 8 px, alto mínimo 48 px. Fotos con radio 16 px.
+- **El elemento distintivo:** la lista de precios (`src/components/servicios/lista-servicios.tsx`): filas con foto real, nombre ancho y precio a la derecha, cada una lleva a su página.
+- Todo el CSS es propio (BEM en `src/styles/`). Tailwind está instalado pero no se usa.
+
+---
+
 ## Design Philosophy
 
 The visual identity of 369 Detail must feel cinematic, premium, industrial, and emotionally impactful.
@@ -106,7 +117,7 @@ Used for:
 
 ---
 
-## Chicago Green
+## Chicago Green (no se usa: el acento real es el lima #a3ff3c)
 
 Primary accent color inspired by the local identity of Nueva Chicago without becoming sports-oriented.
 

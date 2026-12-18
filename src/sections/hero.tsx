@@ -28,6 +28,7 @@ const PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
  */
 function useFotoActiva(ref: React.RefObject<HTMLElement | null>, pausado: boolean) {
   const [activa, setActiva] = useState(0);
+  const actual = useRef(0);
   // Las fotos 2 y 3 se montan un rato después de cargar: no le compiten al LCP.
   const [todas, setTodas] = useState(false);
 
@@ -40,9 +41,21 @@ function useFotoActiva(ref: React.RefObject<HTMLElement | null>, pausado: boolea
     let visible = true;
     let timer: number | undefined;
 
+    // Antes de mostrar la foto siguiente se decodifica (fuera del hilo
+    // principal): si no, se decodifica en el cuadro en que aparece y ese
+    // cuadro tarda ~100 ms (un tirón visible en PC).
+    const avanzar = () => {
+      const siguiente = (actual.current + 1) % FOTOS.length;
+      const imgs = el.querySelectorAll<HTMLImageElement>(`img[data-indice="${siguiente}"]`);
+      Promise.all([...imgs].map((img) => img.decode().catch(() => undefined))).then(() => {
+        actual.current = siguiente;
+        setActiva(siguiente);
+      });
+    };
+
     const arrancar = () => {
       if (timer !== undefined || !visible || document.hidden) return;
-      timer = window.setInterval(() => setActiva((i) => (i + 1) % FOTOS.length), CADA_MS);
+      timer = window.setInterval(avanzar, CADA_MS);
     };
     const parar = () => {
       if (timer !== undefined) window.clearInterval(timer);
@@ -107,6 +120,7 @@ export function HeroSection() {
               src={`${f.foto}.webp`}
               alt=""
               className={`hero__img ${i === activa ? "hero__img--activa" : ""}`}
+              data-indice={i}
               fetchPriority={i === 0 ? "high" : "low"}
               decoding="async"
             />
@@ -162,6 +176,7 @@ export function HeroSection() {
                   src={PIXEL}
                   alt={`${f.vehiculo}, trabajo de 369 Detail en Villa Lugano`}
                   className={`hero__img ${i === activa ? "hero__img--activa" : ""}`}
+              data-indice={i}
                   fetchPriority={i === 0 ? "high" : "low"}
                   decoding="async"
                   width={960}

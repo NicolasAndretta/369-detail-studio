@@ -1,5 +1,15 @@
 # 369 Detail — Business Rules
 
+## Estado real — rediseño dic 2026 (manda sobre lo de abajo)
+
+- **Taller:** Dr. Horacio Casco 5140, Villa Lugano, CABA. Lunes a sábados de 8:30 a 18. Preferentemente con turno; si alguien cae sin avisar y se puede, se lo atiende; si hay lugar, el auto se puede quedar de un día para el otro.
+- **Servicios y precios:** fuente única en `src/data/servicios.ts` (lavado premium, abrillantado, acrílico 1 año, cerámico 2 a 5 años, interior, motor, chasis, ópticas, sellados, pre-venta). Se cobra por trabajo, no por la gama del auto.
+- **Empresas (/empresas):** agencias de usados (pre-venta), fletes, logísticas y autoescuelas (plan mensual de 4 lavados premium con días fijos), talleres mecánicos y de chapa (precio de colega). 10% menos con 4 o más vehículos por mes. Sin tabla de precios: se piden por WhatsApp. Acrílico y cerámico no se ofrecen ahí.
+- **Tono:** imagen profesional. Nunca "familiar" en la web. H1: "Cuidado automotriz de precisión".
+- La galería la etiquetan Nico o el primo desde el panel: el sitio nunca adivina qué foto es de qué servicio.
+
+---
+
 ## Business Philosophy
 
 369 Detail prioritizes:

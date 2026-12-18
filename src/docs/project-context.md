@@ -213,7 +213,7 @@ Frontend stack:
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Framer Motion
+- motion (ex Framer Motion)
 
 Architecture priorities:
 
