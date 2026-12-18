@@ -30,6 +30,28 @@ const nextConfig: NextConfig = {
   // No anunciar que corre Next.js: menos información gratis para un atacante.
   poweredByHeader: false,
 
+  // Fotos de la galería achicadas al tamaño en que se muestran (una
+  // miniatura de 96 px no tiene por qué bajar la foto de 960 px).
+  // Interruptor de emergencia: si en Hostinger el optimizador fallara,
+  // cargar IMAGENES_SIN_OPTIMIZAR=1 en el hPanel y redeployar: vuelven
+  // las fotos originales, sin achicar.
+  images: {
+    unoptimized: process.env.IMAGENES_SIN_OPTIMIZAR === "1",
+    // Solo WebP: AVIF en el sharp de Hostinger (WASM) es lento de generar.
+    formats: ["image/webp"],
+    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1920],
+    imageSizes: [64, 96, 128, 192, 256, 384],
+    // Cada foto que sube el panel tiene un nombre nuevo (uuid): no cambia nunca.
+    minimumCacheTTL: 2678400,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
+
   async headers() {
     return [
       {

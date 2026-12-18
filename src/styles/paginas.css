@@ -306,8 +306,19 @@
   line-height: 1.6;
 }
 
+/* Entra entera en un celular de 360 px: columnas fijas, texto que corta línea. */
 .comparacion__tabla {
-  min-width: 30rem;
+  table-layout: fixed;
+}
+
+@media (max-width: 599px) {
+  .comparacion__tabla th,
+  .comparacion__tabla td {
+    padding: 0.75rem 0.4rem;
+    font-size: 0.9rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
 }
 
 .comparacion__tabla thead th a {
@@ -318,8 +329,11 @@
   text-underline-offset: 0.2em;
 }
 
-.comparacion__tabla tbody th {
+.comparacion__tabla thead td {
   width: 26%;
+}
+
+.comparacion__tabla tbody th {
   font-weight: 500;
   color: var(--text-secondary);
 }

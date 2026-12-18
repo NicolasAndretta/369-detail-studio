@@ -23,7 +23,7 @@ export const BUSINESS = {
   legalName: "369 Detail Studio",
   /** Descripción corta reutilizada en metadata y JSON-LD. */
   description:
-    "Taller de detailing familiar en Villa Lugano, CABA. Lavado premium, abrillantado, tratamientos acrílicos y cerámicos, limpieza de interior, motor y chasis.",
+    "Estética vehicular profesional en Villa Lugano, CABA. Lavado premium, abrillantado, tratamientos acrílicos y cerámicos, limpieza de interior, motor y chasis.",
   phone: PHONE_E164,
   /** El teléfono como se lee en pantalla. */
   phoneDisplay: "11 5474-8668",

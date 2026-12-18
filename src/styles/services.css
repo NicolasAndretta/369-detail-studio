@@ -61,9 +61,6 @@
   border: 1px solid var(--linea);
 }
 
-.fila-servicio__media picture {
-  display: contents;
-}
 
 .fila-servicio__foto {
   width: 100%;

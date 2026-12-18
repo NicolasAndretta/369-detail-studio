@@ -55,7 +55,7 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.15) 28%, rgba(5, 5, 5, 0.6) 62%, rgba(5, 5, 5, 0.96) 100%);
+    linear-gradient(180deg, rgba(5, 5, 5, 0.66) 0%, rgba(5, 5, 5, 0.52) 30%, rgba(5, 5, 5, 0.74) 60%, rgba(5, 5, 5, 0.96) 100%);
 }
 
 /* ── Contenido ── */
@@ -136,6 +136,40 @@
   display: none;
 }
 
+/* ── Botón para pausar el cambio de fotos ── */
+
+.hero__pausa {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-boton);
+  border: 1px solid rgba(238, 240, 234, 0.22);
+  background: rgba(5, 5, 5, 0.65);
+  color: var(--tiza);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero__pausa:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.hero__pausa--celular {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+}
+
+@media (pointer: coarse) {
+  .hero__pausa {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (max-width: 479px) {
   .hero__acciones .btn {
     flex: 1 1 100%;
@@ -182,8 +216,28 @@
   }
 
   .hero__panel-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     font-size: 0.9rem;
     color: var(--acero);
+  }
+
+  .hero__pausa--celular {
+    display: none;
+  }
+}
+
+/* En el celular el panel no existe: su botón tampoco. Y abajo queda
+   lugar para el botón de pausa, que no tapa la dirección. */
+@media (max-width: 1023px) {
+  .hero {
+    padding-bottom: 4.75rem;
+  }
+
+  .hero__pausa--escritorio {
+    display: none;
   }
 }
 

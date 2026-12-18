@@ -59,7 +59,7 @@ export function Navbar() {
               className="navbar__logo-img"
               priority
             />
-            <span className="navbar__logo-text">369 Detail</span>
+            <span className="navbar__logo-text" translate="no">369 Detail</span>
           </Link>
 
           <nav className="navbar__nav" aria-label="Principal">

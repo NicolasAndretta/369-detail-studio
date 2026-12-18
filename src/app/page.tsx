@@ -27,6 +27,16 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* La primera foto del hero es el LCP: se empieza a bajar antes de que
+          el navegador llegue al componente. React la sube al <head>. El que no
+          soporta AVIF ignora esta línea y baja el WebP. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero/foto-1-amarok.avif"
+        type="image/avif"
+        fetchPriority="high"
+      />
       <a href="#contenido" className="saltar-al-contenido">
         Saltar al contenido
       </a>

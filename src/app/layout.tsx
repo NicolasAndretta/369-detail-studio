@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
 import { jsonLd, localBusinessSchema } from "@/lib/schema";
@@ -31,6 +31,12 @@ const archivo = Archivo({
   display: "swap",
 });
 
+// Barra del navegador del celular del mismo negro que la página.
+export const viewport: Viewport = {
+  themeColor: "#050505",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -61,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "369 Detail | Detailing en Villa Lugano, CABA",
     description:
-      "Taller de detailing familiar en Villa Lugano. Limpiamos de verdad: adentro de las ruedas, los rincones y el interior. Precios y turnos por WhatsApp.",
+      "Estética vehicular profesional en Villa Lugano, CABA. Lavado premium, abrillantado, tratamientos acrílicos y cerámicos. Precios y turnos por WhatsApp.",
     siteName: BUSINESS.name,
     locale: "es_AR",
     type: "website",
@@ -79,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "369 Detail | Detailing en Villa Lugano, CABA",
     description:
-      "Taller de detailing familiar en Villa Lugano. Limpiamos de verdad: adentro de las ruedas, los rincones y el interior.",
+      "Estética vehicular profesional en Villa Lugano, CABA. Lavado premium, abrillantado, tratamientos acrílicos y cerámicos.",
     images: ["/images/branding/og-image.jpg"],
   },
   robots: {
@@ -144,16 +150,8 @@ export default function RootLayout({
           <meta httpEquiv="Content-Security-Policy" content={buildCsp(true)} />
         )}
 
-        {/* La primera foto del hero es el LCP. Precargarla la empieza a bajar
-            antes de que el navegador llegue a parsear el componente. Se pide
-            el AVIF: el que no lo soporta ignora esta línea y baja el WebP. */}
-        <link
-          rel="preload"
-          as="image"
-          href="/images/gallery/hero-1-amarok.avif"
-          type="image/avif"
-          fetchPriority="high"
-        />
+        {/* La precarga de la foto del hero vive en src/app/page.tsx: solo el
+            inicio la necesita (antes se bajaba en todas las páginas). */}
 
         {/* Las fotos que sube el primo viven en Supabase. Abrir la conexión
             (DNS + TLS) apenas empieza la página ahorra ~200-300ms cuando

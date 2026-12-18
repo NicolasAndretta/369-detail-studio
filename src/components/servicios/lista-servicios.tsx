@@ -28,7 +28,7 @@ export function ListaServicios({ servicios, works, nivel = "h3" }: ListaServicio
             <Link href={`/servicios/${s.slug}`} className="fila-servicio">
               <span className={`fila-servicio__media ${portada ? "" : "fila-servicio__media--icono"}`}>
                 {portada ? (
-                  <Foto src={portada.src} alt="" className="fila-servicio__foto" />
+                  <Foto src={portada.src} alt="" sizes="(min-width: 768px) 96px, 64px" className="fila-servicio__foto" />
                 ) : (
                   <IconoServicio nombre={s.icono} size={28} />
                 )}

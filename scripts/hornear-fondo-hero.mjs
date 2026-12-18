@@ -33,5 +33,12 @@ for (const archivo of heroes) {
 
   await base.clone().webp({ quality: 60 }).toFile(path.join(DESTINO, `${nombre}.webp`));
   await base.clone().avif({ quality: 45 }).toFile(path.join(DESTINO, `${nombre}.avif`));
-  console.log("ok", nombre);
+
+  // La foto nítida del hero, comprimida aparte (es el LCP: cada KB cuenta).
+  // Las originales de la galería no se tocan.
+  const foto = archivo.replace(/^hero-/, "foto-").replace(/\.webp$/, "");
+  const nitida = sharp(path.join(ORIGEN, archivo)).resize({ width: 960, withoutEnlargement: true });
+  await nitida.clone().avif({ quality: 52, effort: 6 }).toFile(path.join(DESTINO, `${foto}.avif`));
+  await nitida.clone().webp({ quality: 74 }).toFile(path.join(DESTINO, `${foto}.webp`));
+  console.log("ok", nombre, foto);
 }

@@ -126,7 +126,7 @@ export default async function ServicioPage({ params }: Props) {
 
           {portada ? (
             <div className="servicio__foto">
-              <Foto src={portada.src} alt={portada.alt} loading="eager" />
+              <Foto src={portada.src} alt={portada.alt} sizes="(min-width: 900px) 45vw, 100vw" priority />
             </div>
           ) : (
             <div className="servicio__icono" aria-hidden="true">

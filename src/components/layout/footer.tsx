@@ -19,10 +19,10 @@ export function Footer() {
               height={36}
               className="footer__logo-img"
             />
-            <span className="footer__logo-text">369 Detail</span>
+            <span className="footer__logo-text" translate="no">369 Detail</span>
           </Link>
           <p className="footer__tagline">
-            Taller de detailing familiar en {BUSINESS.locality}, CABA.
+            Estética vehicular profesional en {BUSINESS.locality}, CABA.
           </p>
           <address className="footer__direccion">
             <a href={COMO_LLEGAR_URL} target="_blank" rel="noopener noreferrer" className="footer__link">

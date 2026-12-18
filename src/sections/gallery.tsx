@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Repeat } from "lucide-react";
 import type { GalleryWork } from "@/data/gallery-data";
 import { SLUG_POR_CATEGORIA } from "@/data/servicios";
 import { redesSociales } from "@/lib/site";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-const toAvif = (src: string) => src.replace(/\.webp$/, ".avif");
+// ─── Foto (achicada por next/image al ancho de la tarjeta) ────────────────────
 
 function Picture({
   src,
@@ -23,18 +22,15 @@ function Picture({
   onError?: () => void;
 }) {
   return (
-    <picture>
-      <source srcSet={toAvif(src)} type="image/avif" />
-      <source srcSet={src} type="image/webp" />
-      <img
-        src={src}
-        alt={alt}
-        className={className}
-        loading="lazy"
-        decoding="async"
-        onError={onError}
-      />
-    </picture>
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw"
+      className={className}
+      quality={72}
+      onError={onError}
+    />
   );
 }
 

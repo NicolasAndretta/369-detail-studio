@@ -1,33 +1,29 @@
-// Foto de la galería con AVIF + WebP. Las fotos (las estáticas y las que
-// sube el panel) siempre tienen las dos versiones con el mismo nombre.
+import Image from "next/image";
 
-const aAvif = (src: string) => src.replace(/\.webp$/, ".avif");
+// Foto de la galería achicada al tamaño en que se muestra (next/image).
+// Va con `fill`: el contenedor tiene que tener `position: relative` y su
+// propio tamaño (aspect-ratio). Ver `images` en next.config.ts.
 
 interface FotoProps {
   src: string;
   alt: string;
+  /** Ancho en que se muestra, para que baje la versión justa. */
+  sizes: string;
   className?: string;
-  /** "lazy" por defecto: solo la foto principal de una página va "eager". */
-  loading?: "lazy" | "eager";
-  width?: number;
-  height?: number;
+  /** Solo la foto principal de una página (el LCP). */
+  priority?: boolean;
 }
 
-export function Foto({ src, alt, className, loading = "lazy", width, height }: FotoProps) {
-  const esWebp = /\.webp$/.test(src);
+export function Foto({ src, alt, sizes, className, priority = false }: FotoProps) {
   return (
-    <picture>
-      {esWebp && <source srcSet={aAvif(src)} type="image/avif" />}
-      {esWebp && <source srcSet={src} type="image/webp" />}
-      <img
-        src={src}
-        alt={alt}
-        className={className}
-        loading={loading}
-        decoding="async"
-        width={width}
-        height={height}
-      />
-    </picture>
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={className}
+      priority={priority}
+      quality={72}
+    />
   );
 }

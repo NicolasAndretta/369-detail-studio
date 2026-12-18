@@ -439,7 +439,7 @@ a.gallery-card__servicio:hover {
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .reel-modal__tab:hover {
@@ -496,7 +496,7 @@ a.gallery-card__servicio:hover {
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
   white-space: nowrap;
 }
 

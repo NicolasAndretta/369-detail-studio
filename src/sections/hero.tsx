@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Clock, MapPin, MessageCircle } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Pause, Play } from "lucide-react";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { BUSINESS, COMO_LLEGAR_URL } from "@/lib/site";
 
@@ -12,9 +12,9 @@ import { BUSINESS, COMO_LLEGAR_URL } from "@/lib/site";
 // (scripts/hornear-fondo-hero.mjs). Solo se usa en escritorio.
 
 const FOTOS = [
-  { foto: "/images/gallery/hero-1-amarok", fondo: "/images/hero/fondo-1-amarok", vehiculo: "VW Amarok" },
-  { foto: "/images/gallery/hero-2-bmw", fondo: "/images/hero/fondo-2-bmw", vehiculo: "BMW S1000R" },
-  { foto: "/images/gallery/hero-3-mercedes", fondo: "/images/hero/fondo-3-mercedes", vehiculo: "Mercedes-Benz 300 CE" },
+  { foto: "/images/hero/foto-1-amarok", fondo: "/images/hero/fondo-1-amarok", vehiculo: "VW Amarok" },
+  { foto: "/images/hero/foto-2-bmw", fondo: "/images/hero/fondo-2-bmw", vehiculo: "BMW S1000R" },
+  { foto: "/images/hero/foto-3-mercedes", fondo: "/images/hero/fondo-3-mercedes", vehiculo: "Mercedes-Benz 300 CE" },
 ] as const;
 
 const CADA_MS = 5000;
@@ -26,14 +26,14 @@ const PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
  * Un solo temporizador para las dos capas. Se pausa si el hero no se ve,
  * si la pestaña está oculta o si la persona pidió menos movimiento.
  */
-function useFotoActiva(ref: React.RefObject<HTMLElement | null>) {
+function useFotoActiva(ref: React.RefObject<HTMLElement | null>, pausado: boolean) {
   const [activa, setActiva] = useState(0);
   // Las fotos 2 y 3 se montan un rato después de cargar: no le compiten al LCP.
   const [todas, setTodas] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || pausado) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const montar = window.setTimeout(() => setTodas(true), 2200);
@@ -66,15 +66,32 @@ function useFotoActiva(ref: React.RefObject<HTMLElement | null>) {
       io.disconnect();
       document.removeEventListener("visibilitychange", alCambiarPestana);
     };
-  }, [ref]);
+  }, [ref, pausado]);
 
   return { activa, todas };
 }
 
+/** Pausar el cambio de fotos (lo que se mueve solo más de 5 s tiene que poder frenarse). */
+function BotonPausa({ pausado, alternar, className }: { pausado: boolean; alternar: () => void; className: string }) {
+  return (
+    <button
+      type="button"
+      className={`hero__pausa ${className}`}
+      onClick={alternar}
+      aria-pressed={pausado}
+      aria-label={pausado ? "Reanudar el cambio de fotos" : "Pausar el cambio de fotos"}
+    >
+      {pausado ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+    </button>
+  );
+}
+
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
-  const { activa, todas } = useFotoActiva(ref);
+  const [pausado, setPausado] = useState(false);
+  const { activa, todas } = useFotoActiva(ref, pausado);
   const visibles = todas ? FOTOS : FOTOS.slice(0, 1);
+  const alternar = () => setPausado((p) => !p);
 
   return (
     <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-titulo">
@@ -102,12 +119,12 @@ export function HeroSection() {
         <div className="hero__texto">
           <h1 id="hero-titulo" className="hero__h1">
             <span className="hero__bajada">Detailing en Villa Lugano, CABA</span>
-            <span className="hero__titulo display">Limpio hasta adentro de las ruedas.</span>
+            <span className="hero__titulo display">Cuidado automotriz de precisión</span>
           </h1>
 
           <p className="hero__descripcion">
-            Taller familiar de detailing. Lavamos, pulimos y protegemos autos, motos y
-            camionetas con productos de calidad y sin apuro.
+            Estética vehicular profesional en Villa Lugano. Lavado premium, abrillantado,
+            tratamientos acrílicos y cerámicos, y detailing especializado.
           </p>
 
           <div className="hero__acciones">
@@ -153,11 +170,14 @@ export function HeroSection() {
               </picture>
             ))}
           </div>
-          <figcaption className="hero__panel-pie" aria-live="off">
-            {FOTOS[activa].vehiculo}
+          <figcaption className="hero__panel-pie">
+            <span>{FOTOS[activa].vehiculo}</span>
+            <BotonPausa pausado={pausado} alternar={alternar} className="hero__pausa--escritorio" />
           </figcaption>
         </figure>
       </div>
+
+      <BotonPausa pausado={pausado} alternar={alternar} className="hero__pausa--celular" />
     </section>
   );
 }
