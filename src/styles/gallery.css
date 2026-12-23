@@ -303,7 +303,9 @@ a.gallery-card__servicio:hover {
   align-items: center;
   justify-content: center;
   color: var(--text-primary);
-  opacity: 0;
+  /* Siempre visible: en el celular no hay hover y la tarjeta
+     no mostraba que era un video. */
+  opacity: 0.85;
   transition: opacity var(--transition-base);
 }
 
@@ -353,6 +355,16 @@ a.gallery-card__servicio:hover {
   font-size: 0.7rem;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+.reel-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--accent-primary);
 }
 
 /* ── Modal ── */

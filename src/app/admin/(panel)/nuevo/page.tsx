@@ -28,6 +28,27 @@ const DEFAULT_ANGLES: AngleDraft[] = [
 ];
 
 /**
+ * Etiquetas sugeridas según el servicio. Antes todos arrancaban con
+ * "Carrocería" y "Rueda", y los trabajos de motor y chasis quedaban
+ * publicados con la etiqueta "Carrocería" si nadie la cambiaba.
+ */
+const ETIQUETAS_POR_SERVICIO: Record<string, [string, string]> = {
+  "Lavado de motor y chasis": ["Motor", "Chasis"],
+};
+
+function etiquetasSugeridas(servicio: string): [string, string] {
+  return ETIQUETAS_POR_SERVICIO[servicio] ?? ["Carrocería", "Rueda"];
+}
+
+/** Las etiquetas que el formulario pone solo (las que se pueden reemplazar). */
+const ETIQUETAS_AUTOMATICAS = new Set([
+  "",
+  "Carrocería",
+  "Rueda",
+  ...Object.values(ETIQUETAS_POR_SERVICIO).flat(),
+]);
+
+/**
  * Miniatura de la foto elegida.
  *
  * Antes esto creaba y revocaba la URL del blob durante el render: con solo
@@ -84,6 +105,21 @@ export default function NuevoTrabajoPage() {
   const [error, setError] = useState<string | null>(null);
   /** Texto en vivo de la subida ("subiendo 45%", "optimizando…"). */
   const [progreso, setProgreso] = useState<string | null>(null);
+
+  // Al cambiar el servicio se actualizan las etiquetas de los dos primeros
+  // ángulos, pero solo si siguen con la sugerencia automática: lo que se
+  // escribió a mano no se pisa.
+  const cambiarServicio = (nuevo: string) => {
+    setServicio(nuevo);
+    const sugeridas = etiquetasSugeridas(nuevo);
+    setAngles((prev) =>
+      prev.map((a, i) =>
+        i < sugeridas.length && ETIQUETAS_AUTOMATICAS.has(a.etiqueta.trim())
+          ? { ...a, etiqueta: sugeridas[i] }
+          : a
+      )
+    );
+  };
 
   const setAngle = (i: number, patch: Partial<AngleDraft>) =>
     setAngles((prev) => prev.map((a, j) => (j === i ? { ...a, ...patch } : a)));
@@ -220,7 +256,7 @@ export default function NuevoTrabajoPage() {
           id="servicio"
           className="admin-select"
           value={servicio}
-          onChange={(e) => setServicio(e.target.value)}
+          onChange={(e) => cambiarServicio(e.target.value)}
         >
           {SERVICIOS.map((s) => (
             <option key={s} value={s}>
