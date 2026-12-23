@@ -59,8 +59,15 @@ export function ContactSection() {
           <div className="contact__fila">
             <IconoWhatsApp size={20} />
             <span>
-              <span className="contact__dato-titulo">{BUSINESS.phoneDisplay}</span>
-              <span className="contact__dato-texto">WhatsApp</span>
+              <WhatsAppLink ubicacion="contacto-datos" className="contact__dato-titulo contact__dato-link">
+                {BUSINESS.phoneDisplay}
+              </WhatsAppLink>
+              <span className="contact__dato-texto">
+                WhatsApp ·{" "}
+                <a href={`tel:${BUSINESS.phone}`} className="contact__dato-link">
+                  Llamar
+                </a>
+              </span>
             </span>
           </div>
 

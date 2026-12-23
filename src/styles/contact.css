@@ -101,6 +101,17 @@
   color: var(--text-secondary);
 }
 
+/* El teléfono se puede tocar: abre WhatsApp, y "Llamar" abre el discador. */
+.contact__dato-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.contact__dato-link:hover {
+  color: var(--accent-primary);
+}
+
 .contact__redes {
   list-style: none;
   display: flex;

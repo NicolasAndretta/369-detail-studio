@@ -72,6 +72,11 @@ export function Footer() {
                 WhatsApp {BUSINESS.phoneDisplay}
               </WhatsAppLink>
             </li>
+            <li>
+              <a href={`tel:${BUSINESS.phone}`} className="footer__link">
+                Llamar al {BUSINESS.phoneDisplay}
+              </a>
+            </li>
             {redes.map((r) => (
               <li key={r.nombre}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" className="footer__link">

@@ -78,6 +78,9 @@ function VideoCard({ video, onClick }: VideoCardProps) {
             </span>
           )}
         </div>
+        <span className="reel-card__cta" aria-hidden="true">
+          ▶ Ver el reel
+        </span>
       </div>
     </div>
   );
