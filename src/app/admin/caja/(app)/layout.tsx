@@ -22,9 +22,10 @@ export default async function CajaLayout({ children }: { children: React.ReactNo
           369 <span>CAJA</span>
         </Link>
         <div className="admin-header__nav">
-          <Link href="/admin" className="abtn">
+          {/* <a> y no <Link>: es una ruta de API (abre el panel con la cuenta). */}
+          <a href="/api/caja/galeria" className="abtn">
             Galería
-          </Link>
+          </a>
           <form action="/api/caja/logout" method="post">
             <button type="submit" className="abtn">
               Salir
