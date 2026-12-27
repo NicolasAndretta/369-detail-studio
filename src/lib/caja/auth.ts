@@ -55,7 +55,7 @@ export function clienteDeUsuario(token: string): SupabaseClient | null {
 }
 
 /** Vencimiento (ms) del token de acceso, sin verificar la firma (eso lo hace la base). */
-function vencimientoMs(token: string): number {
+export function vencimientoMs(token: string): number {
   try {
     const payload = token.split(".")[1];
     if (!payload) return 0;

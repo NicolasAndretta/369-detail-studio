@@ -56,6 +56,10 @@ export default async function AdminLoginPage({
             Entrar
           </button>
         </form>
+
+        <p style={{ marginTop: "1rem", textAlign: "center", fontSize: "0.85rem" }}>
+          <a href="/api/caja/galeria">Entrar con mi cuenta</a>
+        </p>
       </div>
     </div>
   );

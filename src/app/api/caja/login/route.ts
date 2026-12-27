@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/admin-session";
 import {
   clienteAnonimo,
   clienteDeUsuario,
@@ -48,5 +49,8 @@ export async function POST(req: Request) {
   const res = redirectTo("/admin/caja");
   res.cookies.set(COOKIE_ACCESO, data.session.access_token, cookieOpciones);
   res.cookies.set(COOKIE_REFRESCO, data.session.refresh_token, cookieOpciones);
+  // La misma cuenta abre también el panel de la galería (sin la clave compartida).
+  const galeria = createSessionToken();
+  if (galeria) res.cookies.set(SESSION_COOKIE, galeria, sessionCookieOptions);
   return res;
 }
