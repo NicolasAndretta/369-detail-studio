@@ -55,7 +55,7 @@ export const BUSINESS = {
  * (en el Perfil: "Pedir reseñas" → copiar el link). Mientras esté vacío,
  * /resena lleva al inicio.
  */
-export const GOOGLE_REVIEW_URL = "";
+export const GOOGLE_REVIEW_URL = "https://g.page/r/Cc3Kv-p1DtfpEBE/review";
 
 /**
  * Link del negocio en Google Maps (el del Perfil de Empresa). Va al
