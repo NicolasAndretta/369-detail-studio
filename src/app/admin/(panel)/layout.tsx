@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-session";
+import { hayCookieDeCaja } from "@/lib/caja/auth";
 import "@/styles/admin.css";
 
 export const metadata: Metadata = {
@@ -16,6 +17,10 @@ export default async function AdminLayout({
 }) {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
 
+  // El acceso a la caja solo aparece si este navegador ya entró a la caja
+  // (Nico). Quien entra con la clave del panel (Cris) no ve nada de eso.
+  const verCaja = await hayCookieDeCaja();
+
   return (
     <div className="admin-shell">
       <header className="admin-header">
@@ -23,6 +28,11 @@ export default async function AdminLayout({
           369 <span>PANEL</span>
         </Link>
         <nav className="admin-header__nav">
+          {verCaja && (
+            <Link href="/admin/caja" className="abtn">
+              Caja
+            </Link>
+          )}
           <Link href="/admin/videos" className="abtn">
             Videos
           </Link>
